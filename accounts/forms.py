@@ -1,5 +1,5 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from .models import User
 
 FACULTY_CHOICES = [
@@ -14,7 +14,6 @@ FACULTY_CHOICES = [
     ('FOB', 'Faculty of Business (FOB)'),
     ('FOL', 'Faculty of Law (FOL)'),
     ('FAC', 'Faculty of Applied Communication (FAC)'),
-    ('FOUNDATION', 'Foundation Studies'),
 ]
 
 class StudentRegistrationForm(UserCreationForm):
@@ -39,3 +38,14 @@ class StudentRegistrationForm(UserCreationForm):
         if User.objects.filter(student_id=student_id).exists():
             raise forms.ValidationError("This Student ID is already registered.")
         return student_id
+
+class StudentLoginForm(AuthenticationForm):
+    username = forms.CharField(label="Username or Email")
+
+    def clean(self):
+        username_or_email = self.cleaned_data.get('username')
+        if username_or_email and '@' in username_or_email:
+            user_obj = User.objects.filter(email=username_or_email.lower()).first()
+            if user_obj:
+                self.cleaned_data['username'] = user_obj.username
+        return super().clean()

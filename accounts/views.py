@@ -1,7 +1,8 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from .forms import StudentRegistrationForm
+from django.contrib.auth.views import LoginView
+from .forms import StudentRegistrationForm, StudentLoginForm
 
 def register_view(request):
     if request.user.is_authenticated:
@@ -17,6 +18,15 @@ def register_view(request):
         form = StudentRegistrationForm()
         
     return render(request, 'accounts/register.html', {'form': form})
+
+class CustomLoginView(LoginView):
+    template_name = 'accounts/login.html'
+    authentication_form = StudentLoginForm
+
+    def get_success_url(self):
+        if self.request.user.is_staff:
+            return '/admin/'
+        return super().get_success_url()
 
 @login_required
 def dashboard_view(request):
