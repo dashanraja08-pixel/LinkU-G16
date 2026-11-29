@@ -6,11 +6,11 @@ help students connect and communicate.
 
 ## Technology Stack
 
-- Python 3.14
-- Django
-- SQLite
-- HTML
-- CSS
+- Python 3.14 
+- Django 
+- SQLite 
+- HTML 
+- CSS 
 - JavaScript
 - Git and GitHub
 
