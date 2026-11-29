@@ -1,15 +1,58 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.contrib.auth.decorators import login_required
+
+from .models import Conversation, Message
+
 
 @login_required
 def conversation_list(request):
 
-    conversations = request.user.conversations.all().order_by(
-        "-created_at"
+    conversations = (
+        Conversation.objects
+        .filter(participants=request.user)
+        .prefetch_related(
+            "participants",
+            "messages"
+        )
+        .order_by("-created_at")
+        .distinct()
     )
+
+    for conversation in conversations:
+        conversation.other_participants = [
+            user for user in conversation.participants.all()
+            if user.pk != request.user.pk
+        ]
+
+        conversation.latest_message = (
+            conversation.messages.order_by("-timestamp").first()
+        )
+
     return render(
         request,
         "messaging/conversation_list.html",
         {"conversations": conversations}
     )
-# Create your views here.
+
+
+@login_required
+def conversation_detail(request, conversation_id):
+
+    conversation = get_object_or_404(
+        Conversation,
+        id=conversation_id,
+        participants=request.user
+    )
+
+    messages = conversation.messages.select_related(
+        "sender"
+    ).order_by("timestamp")
+
+    return render(
+        request,
+        "messaging/conversation_detail.html",
+        {
+            "conversation": conversation,
+            "messages": messages
+        }
+    )

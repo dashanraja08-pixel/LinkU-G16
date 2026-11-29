@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkU | Chat</title>
+</head>
+
+<body>
+
+    <h1>Conversation</h1>
+
+    <a href="{% url 'conversation_list' %}">
+        Back to Messages
+    </a>
+
+    <hr>
+
+    <div class="chat-history">
+
+        {% for message in messages %}
+
+            <div class="message">
+
+                <strong>{{ message.sender.username }}</strong>
+
+                <p>{{ message.content }}</p>
+
+                <small>
+                    {{ message.timestamp|date:"d M Y, H:i" }}
+                </small>
+
+            </div>
+
+            <hr>
+
+        {% empty %}
+
+            <p>No messages in this conversation yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

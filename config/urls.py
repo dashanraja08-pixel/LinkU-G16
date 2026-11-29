@@ -1,5 +1,5 @@
 from django.contrib import admin
-<<<<<<< HEAD
+
 from django.urls import path , include
 
 urlpatterns = [

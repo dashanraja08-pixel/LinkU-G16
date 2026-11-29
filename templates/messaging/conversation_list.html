@@ -1,25 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scaled=1.0">
-        <title>LinkU | Messages</title>
-    </head>
-    <body>
-        <h1>Your Messages</h1>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkU | Messages</title>
+</head>
 
-        {% for conversation in conversations %}
-            <div>
-                <h3>Conversation {{conversation.id }}</h3>
+<body>
 
-                {% for participant in conversation.participants.all %}
-                    <p>Participant: {{ participant.username }}</p>
-                {% endfor %}
-            </div>
-        {% empty %}
-            <p>You dont have any conversations yet.</p>
+    <h1>Your Messages</h1>
 
-        {% endfor %}
-        
-    </body>
+    {% for conversation in conversations %}
+
+        <div class="conversation">
+
+            {% for participant in conversation.other_participants %}
+                <h3>{{ participant.username }}</h3>
+            {% empty %}
+                <h3>Unknown User</h3>
+            {% endfor %}
+
+            {% if conversation.latest_message %}
+
+                <p>{{ conversation.latest_message.content }}</p>
+
+                <small>
+                    {{ conversation.latest_message.timestamp|date:"d M Y, H:i" }}
+                </small>
+
+            {% else %}
+
+                <p>No messages yet.</p>
+
+            {% endif %}
+
+            <p>
+                <a href="{% url 'conversation_detail' conversation.id %}">
+                    Open Conversation
+                </a>
+            </p>
+
+        </div>
+
+        <hr>
+
+    {% empty %}
+
+        <p>You don't have any conversations yet.</p>
+
+    {% endfor %}
+
+</body>
 </html>
