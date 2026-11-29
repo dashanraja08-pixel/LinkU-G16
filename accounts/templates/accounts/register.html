@@ -1,0 +1,150 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkU - Create Your Campus Account</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'accounts/favicon.svg' %}">
+    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
+</head>
+<body class="dark-mode">
+
+<div class="split-card">
+    <button type="button" class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light Mode</button>
+
+    <!-- logo and tagline -->
+    <div class="brand-side">
+        <div class="logo-combo">
+            <div class="logo-badge">
+                <svg width="30" height="30" viewBox="0 0 48 48" fill="none">
+                    <defs>
+                        <linearGradient id="uGrad" x1="8" y1="8" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#ffd166"/>
+                            <stop offset="50%" stop-color="#ff5e7e"/>
+                            <stop offset="100%" stop-color="#c084fc"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M12 14V26C12 32.6274 17.3726 38 24 38C30.6274 38 36 32.6274 36 26V14"
+                          stroke="url(#uGrad)" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M24 6L25.8 11.2L31 13L25.8 14.8L24 20L22.2 14.8L17 13L22.2 11.2L24 6Z"
+                          fill="#ffd166"/>
+                </svg>
+            </div>
+
+            <div class="orbit-logo">
+                <div class="logo-text">Link<span>U</span></div>
+                <svg class="orbit-svg" width="160" height="56" viewBox="0 0 160 56" fill="none">
+                    <path class="orbit-path" d="M14 40C-4 30 18 10 80 8C142 6 164 23 144 38" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+                    <path d="M146 8L148 13L153 15L148 17L146 22L144 17L139 15L144 13L146 8Z" fill="#ffffff"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="tagline">
+            <h1>Find your campus crew.</h1>
+            <p>Verified university students only. Make new friends, discover shared hobbies, and link up on campus.</p>
+        </div>
+    </div>
+
+    <!-- registration form -->
+    <div class="form-side">
+        <h2>Create Account</h2>
+        <div class="subtitle">Join the LinkU student community</div>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="form-grid">
+                <div class="field-group">
+                    {{ form.first_name.label_tag }}
+                    {{ form.first_name }}
+                    {{ form.first_name.errors }}
+                </div>
+                <div class="field-group">
+                    {{ form.last_name.label_tag }}
+                    {{ form.last_name }}
+                    {{ form.last_name.errors }}
+                </div>
+
+                <div class="field-group full-width">
+                    {{ form.username.label_tag }}
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </div>
+
+                <div class="field-group full-width">
+                    {{ form.email.label_tag }}
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+
+                <div class="field-group">
+                    {{ form.student_id.label_tag }}
+                    {{ form.student_id }}
+                    {{ form.student_id.errors }}
+                </div>
+                <div class="field-group">
+                    {{ form.faculty.label_tag }}
+                    {{ form.faculty }}
+                    {{ form.faculty.errors }}
+                </div>
+
+                <div class="field-group">
+                    {{ form.password1.label_tag }}
+                    {{ form.password1 }}
+                    {{ form.password1.errors }}
+                </div>
+                <div class="field-group">
+                    {{ form.password2.label_tag }}
+                    {{ form.password2 }}
+                    {{ form.password2.errors }}
+                </div>
+            </div>
+            <button type="submit" class="btn-submit" style="margin-top: 16px;">Join LinkU</button>
+        </form>
+
+        <div class="switch-link">
+            Already have an account? <a href="{% url 'login' %}">Log in</a>
+        </div>
+    </div>
+</div>
+
+<!-- save light/dark mode choice -->
+<script>
+    const body = document.body;
+    const btn = document.getElementById('themeBtn');
+    if (localStorage.getItem('linku-theme') === 'light') {
+        body.classList.remove('dark-mode');
+        btn.textContent = '🌙 Dark Mode';
+    }
+    function toggleTheme() {
+        body.classList.toggle('dark-mode');
+        const isDark = body.classList.contains('dark-mode');
+        localStorage.setItem('linku-theme', isDark ? 'dark' : 'light');
+        btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+
+    // show short abbreviation when faculty is selected
+    const facultySelect = document.getElementById('id_faculty');
+    if (facultySelect) {
+        const fullLabels = {};
+        Array.from(facultySelect.options).forEach(opt => {
+            if (opt.value) fullLabels[opt.value] = opt.text;
+        });
+
+        facultySelect.addEventListener('focus', () => {
+            Array.from(facultySelect.options).forEach(opt => {
+                if (opt.value) opt.text = fullLabels[opt.value];
+            });
+        });
+
+        facultySelect.addEventListener('change', () => {
+            const selected = facultySelect.options[facultySelect.selectedIndex];
+            if (selected && selected.value) selected.text = selected.value;
+        });
+    }
+</script>
+
+</body>
+</html>
