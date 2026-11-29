@@ -1,8 +1,5 @@
-/* =========================================
-   LINKU THEME VARIABLES (LIGHT & DARK MODE)
-   ========================================= */
+/* light mode */
 :root {
-    /* LIGHT MODE: Pastel Miami Day */
     --bg-main: linear-gradient(135deg, #ffd6e0 0%, #e7c6ff 50%, #c8b6ff 100%);
     --card-bg: rgba(255, 255, 255, 0.92);
     --card-border: rgba(255, 255, 255, 0.95);
@@ -22,8 +19,8 @@
     --link-accent: #9b5de5;
 }
 
+/* dark mode */
 body.dark-mode {
-    /* DARK MODE: Sunset Berry */
     --bg-main: radial-gradient(circle at 18% 25%, rgba(255, 46, 99, 0.25), transparent 45%),
                radial-gradient(circle at 82% 80%, rgba(168, 85, 247, 0.25), transparent 45%),
                #0b0614;
@@ -62,12 +59,11 @@ body {
     transition: background 0.3s ease, color 0.3s ease;
 }
 
-/* SPLIT SCREEN CARD */
 .split-card {
     display: flex;
     width: 100%;
-    max-width: 900px;
-    min-height: 520px;
+    max-width: 940px;
+    min-height: 540px;
     border-radius: 24px;
     overflow: hidden;
     background: var(--card-bg);
@@ -77,7 +73,7 @@ body {
     position: relative;
 }
 
-/* THEME TOGGLE BUTTON */
+/* theme switch button */
 .theme-toggle {
     position: absolute;
     top: 18px;
@@ -97,9 +93,9 @@ body {
     background: rgba(255, 46, 99, 0.22);
 }
 
-/* LEFT BRAND & LOGO COMBO SIDE */
+/* left side */
 .brand-side {
-    flex: 1;
+    flex: 0.9;
     background: var(--brand-bg);
     padding: 42px;
     display: flex;
@@ -121,6 +117,7 @@ body {
     pointer-events: none;
 }
 
+/* logo */
 .logo-combo {
     display: flex;
     align-items: center;
@@ -180,53 +177,130 @@ body {
     margin: 0;
 }
 
-/* RIGHT FORM SIDE */
+/* right form side */
 .form-side {
-    flex: 1.15;
-    padding: 46px 40px 36px;
+    flex: 1.25;
+    padding: 44px 38px 34px;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 .form-side h2 {
-    margin: 0 0 6px;
+    margin: 0 0 4px;
     font-size: 1.65rem;
     font-weight: 800;
 }
 .subtitle {
     color: var(--text-muted);
     font-size: 0.9rem;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
-/* DJANGO FORM STYLING */
+/* 2-column form grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px 14px;
+    align-items: end;
+}
+.form-grid .full-width {
+    grid-column: 1 / -1;
+}
+.field-group {
+    min-width: 0;
+}
+
 form p {
     margin: 0 0 14px;
 }
 form label {
     display: block;
-    font-size: 0.76rem;
+    font-size: 0.72rem;
     color: var(--label-color);
     margin-bottom: 5px;
     text-transform: uppercase;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.75px;
     font-weight: 700;
+    white-space: nowrap;
 }
-form input {
+form input,
+form select {
     width: 100%;
-    padding: 11px 14px;
+    height: 42px;
+    padding: 0 14px;
     border-radius: 10px;
     border: 1.5px solid var(--input-border);
-    background: var(--input-bg);
+    background-color: var(--input-bg);
     color: var(--text-main);
-    font-size: 0.95rem;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
     transition: 0.2s;
 }
-form input:focus {
+
+form input,
+form select {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--input-border);
+    background-color: var(--input-bg);
+    color: var(--text-main);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 0.92rem;
+    transition: 0.2s;
+}
+
+form select:has(option[value=""]:checked) {
+    color: rgba(124, 58, 237, 0.55);
+}
+body.dark-mode form select:has(option[value=""]:checked) {
+    color: rgba(216, 180, 254, 0.5);
+}
+
+}
+
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--input-border);
+    background-color: var(--input-bg);
+    color: var(--text-main);
+    font-size: 0.92rem;
+    transition: 0.2s;
+}
+
+/* faculty dropdown */
+form select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 34px;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d8b4fe' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+body.dark-mode form select {
+    background-color: #211834;
+    color: #ffffff;
+}
+body.dark-mode form select option {
+    background-color: #181028;
+    color: #ffffff;
+}
+
+form input:focus,
+form select:focus {
     outline: none;
     border-color: #ff477e;
     box-shadow: 0 0 0 3px rgba(255, 71, 126, 0.2);
-    background: var(--input-focus-bg);
+    background-color: var(--input-focus-bg);
+}
+body.dark-mode form select:focus {
+    background-color: #2a1f42;
 }
 
 .helptext {
@@ -238,16 +312,17 @@ form input:focus {
 
 .errorlist {
     color: #ff2e63;
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    padding-left: 1rem;
-    margin: 4px 0 8px;
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0;
 }
 
 .btn-submit {
     width: 100%;
     padding: 13px;
-    margin-top: 8px;
+    margin-top: 10px;
     border: none;
     border-radius: 10px;
     background: var(--btn-bg);
@@ -269,7 +344,7 @@ form input:focus {
 
 .switch-link {
     text-align: center;
-    margin-top: 18px;
+    margin-top: 16px;
     font-size: 0.88rem;
     color: var(--text-muted);
 }
@@ -279,6 +354,7 @@ form input:focus {
     font-weight: 700;
 }
 
+/* dashboard info box */
 .profile-box {
     background: var(--input-bg);
     border: 1px solid var(--input-border);
@@ -291,35 +367,14 @@ form input:focus {
     font-size: 0.95rem;
 }
 
-@media (max-width: 760px) {
+/* mobile view */
+@media (max-width: 780px) {
     .split-card {
         flex-direction: column;
     }
     .brand-side {
         padding: 30px;
     }
-}
-/* =========================================
-   COMPACT 2-COLUMN REGISTRATION GRID
-   ========================================= */
-.form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 14px;
-}
-.form-grid .full-width {
-    grid-column: 1 / -1;
-}
-.form-grid .field-group {
-    margin: 0;
-}
-
-/* Hide Django's bulky password rule lists unless there is an error */
-form ul:not(.errorlist) {
-    display: none;
-}
-
-@media (max-width: 600px) {
     .form-grid {
         grid-template-columns: 1fr;
     }

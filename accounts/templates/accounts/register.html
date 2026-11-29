@@ -13,7 +13,7 @@
 <div class="split-card">
     <button type="button" class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light Mode</button>
 
-    <!-- LEFT BRAND & LOGO COMBO -->
+    <!-- logo and tagline -->
     <div class="brand-side">
         <div class="logo-combo">
             <div class="logo-badge">
@@ -47,7 +47,7 @@
         </div>
     </div>
 
-    <!-- RIGHT COMPACT 2-COLUMN FORM -->
+    <!-- registration form -->
     <div class="form-side">
         <h2>Create Account</h2>
         <div class="subtitle">Join the LinkU student community</div>
@@ -67,12 +67,13 @@
                     {{ form.last_name.errors }}
                 </div>
 
-                <div class="field-group">
+                <div class="field-group full-width">
                     {{ form.username.label_tag }}
                     {{ form.username }}
                     {{ form.username.errors }}
                 </div>
-                <div class="field-group">
+
+                <div class="field-group full-width">
                     {{ form.email.label_tag }}
                     {{ form.email }}
                     {{ form.email.errors }}
@@ -109,6 +110,7 @@
     </div>
 </div>
 
+<!-- save light/dark mode choice -->
 <script>
     const body = document.body;
     const btn = document.getElementById('themeBtn');
@@ -121,6 +123,26 @@
         const isDark = body.classList.contains('dark-mode');
         localStorage.setItem('linku-theme', isDark ? 'dark' : 'light');
         btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+
+    // show short abbreviation when faculty is selected
+    const facultySelect = document.getElementById('id_faculty');
+    if (facultySelect) {
+        const fullLabels = {};
+        Array.from(facultySelect.options).forEach(opt => {
+            if (opt.value) fullLabels[opt.value] = opt.text;
+        });
+
+        facultySelect.addEventListener('focus', () => {
+            Array.from(facultySelect.options).forEach(opt => {
+                if (opt.value) opt.text = fullLabels[opt.value];
+            });
+        });
+
+        facultySelect.addEventListener('change', () => {
+            const selected = facultySelect.options[facultySelect.selectedIndex];
+            if (selected && selected.value) selected.text = selected.value;
+        });
     }
 </script>
 
