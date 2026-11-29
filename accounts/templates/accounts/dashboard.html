@@ -53,10 +53,8 @@
         <div class="profile-box">
             <p><strong>Username:</strong> {{ user.username }}</p>
             <p><strong>Email:</strong> {{ user.email }}</p>
-            {% if user.profile %}
-                <p><strong>Student ID:</strong> {{ user.profile.student_id }}</p>
-                <p><strong>Faculty:</strong> {{ user.profile.faculty }}</p>
-            {% endif %}
+            <p><strong>Student ID:</strong> {{ user.student_id }}</p>
+            <p><strong>Faculty:</strong> {{ user.faculty }}</p>
         </div>
 
         <form method="POST" action="{% url 'logout' %}">

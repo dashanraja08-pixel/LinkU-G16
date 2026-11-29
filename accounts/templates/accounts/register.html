@@ -13,6 +13,7 @@
 <div class="split-card">
     <button type="button" class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light Mode</button>
 
+    <!-- LEFT BRAND & LOGO COMBO -->
     <div class="brand-side">
         <div class="logo-combo">
             <div class="logo-badge">
@@ -46,14 +47,60 @@
         </div>
     </div>
 
+    <!-- RIGHT COMPACT 2-COLUMN FORM -->
     <div class="form-side">
         <h2>Create Account</h2>
         <div class="subtitle">Join the LinkU student community</div>
 
         <form method="POST">
             {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit" class="btn-submit">Join LinkU</button>
+            {{ form.non_field_errors }}
+            <div class="form-grid">
+                <div class="field-group">
+                    {{ form.first_name.label_tag }}
+                    {{ form.first_name }}
+                    {{ form.first_name.errors }}
+                </div>
+                <div class="field-group">
+                    {{ form.last_name.label_tag }}
+                    {{ form.last_name }}
+                    {{ form.last_name.errors }}
+                </div>
+
+                <div class="field-group">
+                    {{ form.username.label_tag }}
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </div>
+                <div class="field-group">
+                    {{ form.email.label_tag }}
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+
+                <div class="field-group">
+                    {{ form.student_id.label_tag }}
+                    {{ form.student_id }}
+                    {{ form.student_id.errors }}
+                </div>
+                <div class="field-group">
+                    {{ form.faculty.label_tag }}
+                    {{ form.faculty }}
+                    {{ form.faculty.errors }}
+                </div>
+
+                <div class="field-group">
+                    {{ form.password1.label_tag }}
+                    {{ form.password1 }}
+                    {{ form.password1.errors }}
+                </div>
+                <div class="field-group">
+                    {{ form.password2.label_tag }}
+                    {{ form.password2 }}
+                    {{ form.password2.errors }}
+                </div>
+            </div>
+            <button type="submit" class="btn-submit" style="margin-top: 16px;">Join LinkU</button>
         </form>
 
         <div class="switch-link">

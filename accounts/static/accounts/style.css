@@ -299,3 +299,28 @@ form input:focus {
         padding: 30px;
     }
 }
+/* =========================================
+   COMPACT 2-COLUMN REGISTRATION GRID
+   ========================================= */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 14px;
+}
+.form-grid .full-width {
+    grid-column: 1 / -1;
+}
+.form-grid .field-group {
+    margin: 0;
+}
+
+/* Hide Django's bulky password rule lists unless there is an error */
+form ul:not(.errorlist) {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

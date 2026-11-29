@@ -1,7 +1,6 @@
 from django.test import TestCase
 from django.urls import reverse
-from django.contrib.auth.models import User
-from .models import StudentProfile
+from .models import User
 
 class AccountAuthTests(TestCase):
     def setUp(self):
@@ -21,11 +20,10 @@ class AccountAuthTests(TestCase):
             'password2': 'StrongPass123!',
         }
 
-    def test_student_registration_creates_user_and_profile(self):
+    def test_student_registration_creates_user(self):
         response = self.client.post(self.register_url, data=self.valid_data)
         self.assertRedirects(response, self.dashboard_url)
-        self.assertTrue(User.objects.filter(username='sofea_test').exists())
-        self.assertTrue(StudentProfile.objects.filter(student_id='1221104567').exists())
+        self.assertTrue(User.objects.filter(username='sofea_test', student_id='1221104567').exists())
 
     def test_duplicate_student_id_is_blocked(self):
         self.client.post(self.register_url, data=self.valid_data)
