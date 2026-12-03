@@ -1,25 +1,127 @@
+
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scaled=1.0">
-        <title>LinkU | Messages</title>
-    </head>
-    <body>
-        <h1>Your Messages</h1>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        {% for conversation in conversations %}
-            <div>
-                <h3>Conversation {{conversation.id }}</h3>
+    <title>LinkU | Messages</title>
 
-                {% for participant in conversation.participants.all %}
-                    <p>Participant: {{ participant.username }}</p>
-                {% endfor %}
+    <link rel="stylesheet" href="{% static 'css/messaging.css' %}">
+</head>
+
+<body>
+
+    <div class="messaging-layout">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <h1 class="logo">LinkU<span>.</span></h1>
+                <button class="theme-toggle" id="themeToggle" type="button">
+                    ☀️
+                </button>
             </div>
-        {% empty %}
-            <p>You dont have any conversations yet.</p>
 
-        {% endfor %}
-        
-    </body>
+            <div class="sidebar-title">
+                <h2>Messages</h2>
+                <button class="new-chat-btn" type="button">+</button>
+            </div>
+
+            <!-- SEARCH BAR -->
+            <div class="search-container">
+                <input
+                    type="text"
+                    placeholder="Search conversations..."
+                    class="search-input"
+                >
+            </div>
+
+            <!-- CONVERSATION LIST -->
+            <div class="conversation-list">
+
+                {% for conversation in conversations %}
+
+                    <a href="{% url 'conversation_detail' conversation.id %}"
+                       class="conversation-card">
+
+                        <div class="profile-avatar">
+                            {% for participant in conversation.other_participants %}
+                                {{ participant.username|first|upper }}
+                            {% empty %}
+                                ?
+                            {% endfor %}
+                        </div>
+
+                        <div class="conversation-info">
+
+                            {% for participant in conversation.other_participants %}
+                                <h3>{{ participant.username }}</h3>
+                            {% empty %}
+                                <h3>Unknown User</h3>
+                            {% endfor %}
+
+                            {% if conversation.latest_message %}
+                                <p>{{ conversation.latest_message.content }}</p>
+                            {% else %}
+                                <p>No messages yet.</p>
+                            {% endif %}
+
+                        </div>
+
+                        {% if conversation.latest_message %}
+                            <span class="message-time">
+                                {{ conversation.latest_message.timestamp|date:"H:i" }}
+                            </span>
+                        {% endif %}
+
+                    </a>
+
+                {% empty %}
+
+                    <p class="empty-conversations">
+                        No conversations yet.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- SIDEBAR FOOTER -->
+            <div class="sidebar-footer">
+                <span>Logged in as {{ request.user.username }}</span>
+            </div>
+
+        </aside>
+
+
+        <!-- RIGHT CHAT AREA -->
+        <main class="chat-area">
+
+            <div class="welcome-screen">
+
+                <div class="welcome-icon">💬</div>
+
+                <h2>Welcome to LinkU Messages</h2>
+
+                <p>
+                    Connect with your campus community.
+                    Select a conversation to start chatting.
+                </p>
+
+                <span class="welcome-decoration">
+                    Find your people. Make connections.
+                </span>
+
+            </div>
+
+        </main>
+
+    </div>
+    <script src="{% static 'js/messaging.js' %}"></script>
+
+</body>
 </html>

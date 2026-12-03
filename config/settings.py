@@ -25,7 +25,11 @@ SECRET_KEY = 'django-insecure-8__-dxlbk^%d1dzx60r*(-y$ykh6aqk*&a^-#&81u2m$^v$y#n
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+    "192.168.1.24",
+]
 
 
 # Application definition
@@ -120,6 +124,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
 
 
 # Email
