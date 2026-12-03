@@ -1,0 +1,111 @@
+[33mcommit 3b2a25f1b3f606082cfbaad7c5a963897b6adbb7[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32msofea[m[33m)[m
+Author: Sofea <sofea769@gmail.com>
+Date:   Thu Dec 3 13:11:19 2026 +0800
+
+    added navbar, dashboard, header & redirect ALL users to student dashboard after login
+
+ .gitignore                                 |  26 [32m+[m[31m--[m
+ accounts/forms.py                          |  12 [32m+[m[31m-[m
+ accounts/static/accounts/style.css         | 278 [32m++++++++++++++++++++++[m[31m-------[m
+ accounts/templates/accounts/dashboard.html | 172 [32m++++++++++[m[31m--------[m
+ accounts/views.py                          |   5 [31m-[m
+ templates/base.html                        | 111 [32m++++++++++++[m
+ 6 files changed, 441 insertions(+), 163 deletions(-)
+
+[33mcommit 262c05b301472280ffe4cf38d624d1697ec78e2f[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mdashan[m[33m)[m
+Merge: 1a19abc b7bae90
+Author: Dashan <dashanraja08@gmail.com>
+Date:   Thu Dec 3 10:25:54 2026 +0800
+
+    Merge pull request #3 from dashanraja08-pixel/dashan
+    
+    Dashan
+
+[33mcommit b7bae90d5ba8b659a7181a0f15e185ca1a349b26[m[33m ([m[1;31morigin/dashan[m[33m)[m
+Author: Dashan <dashanraja08@gmail.com>
+Date:   Thu Dec 3 10:24:41 2026 +0800
+
+    fixed a few codes in settings.
+
+ config/settings.py | 6 [32m+++++[m[31m-[m
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+[33mcommit ee1a89605d01da1df7e6c39dc784b258fdf9b0d9[m
+Author: Dashan <dashanraja08@gmail.com>
+Date:   Tue Dec 1 00:03:33 2026 +0800
+
+    Build reponsive messaging interface with dark and light mode
+
+ config/settings.py                           |   3 [32m+[m
+ messaging/views.py                           |  32 [32m+[m[31m-[m
+ static/css/messaging.css                     | 460 [32m+++++++++++++++++++++++++++[m
+ static/js/messaging.js                       |  35 [32m++[m
+ templates/messaging/conversation_detail.html | 193 [32m+++++++++[m[31m--[m
+ templates/messaging/conversation_list.html   | 125 [32m++++++[m[31m--[m
+ 6 files changed, 803 insertions(+), 45 deletions(-)
+
+[33mcommit 7050bdb11660930365711da648a49508d5d54ecf[m
+Author: Dashan <dashanraja08@gmail.com>
+Date:   Mon Nov 30 01:52:11 2026 +0800
+
+    Completed messaging conversation interface
+
+ config/urls.py                                     |   2 [32m+[m[31m-[m
+ db_backup.sqlite3                                  | Bin [31m0[m -> [32m167936[m bytes
+ ...02_message_sender_alter_message_conversation.py |  27 [32m++++++++[m
+ messaging/models.py                                |  20 [32m+++++[m[31m-[m
+ messaging/urls.py                                  |   8 [32m+++[m
+ messaging/views.py                                 |  51 [32m++++++++++++[m[31m--[m
+ templates/messaging/conversation_detail.html       |  47 [32m+++++++++++++[m
+ templates/messaging/conversation_list.html         |  75 [32m++++++++++++++[m[31m-------[m
+ 8 files changed, 199 insertions(+), 31 deletions(-)
+
+[33mcommit 1a19abc1f2c8712c052ed670d74d1896fe3a6ffe[m
+Merge: 96df4e8 440c606
+Author: Dashan <dashanraja08@gmail.com>
+Date:   Mon Nov 30 00:02:22 2026 +0800
+
+    Merge pull request #2 from dashanraja08-pixel/dashan
+    
+    Dashan
+
+[33mcommit 440c6067173ba2774442de6da0fc299a71f7908e[m
+Merge: f15905b 96df4e8
+Author: Dashan <dashanraja08@gmail.com>
+Date:   Sun Nov 29 23:55:25 2026 +0800
+
+    merge accounts into messaging branch
+
+[33mcommit 96df4e88e7d37f9c356a5448c567a52041912606[m
+Merge: 25d109b c6a0bb7
+Author: Dashan <dashanraja08@gmail.com>
+Date:   Sun Nov 29 23:52:55 2026 +0800
+
+    Merge pull request #1 from dashanraja08-pixel/sofea
+    
+    Sofea
+
+[33mcommit f15905b3e05392fcea66c3ee7cf03f6792311e8e[m
+Author: Dashan <dashanraja08@gmail.com>
+Date:   Sun Nov 29 23:37:44 2026 +0800
+
+    conversations and message models done and conversation list interface in progress
+
+ config/settings.py                         |  2 [32m+[m[31m-[m
+ config/urls.py                             |  5 [32m+++[m[31m--[m
+ messaging/migrations/0001_initial.py       | 35 [32m++++++++++++++++++++++++++++++[m
+ messaging/models.py                        | 15 [32m+++++++++++++[m
+ messaging/urls.py                          |  6 [32m+++++[m
+ messaging/views.py                         | 12 [32m++++++++++[m
+ templates/messaging/conversation_list.html | 25 [32m+++++++++++++++++++++[m
+ 7 files changed, 97 insertions(+), 3 deletions(-)
+
+[33mcommit 636f620fbfae90e6869dce452a417247ba7a0965[m
+Author: Dashan <dashanraja08@gmail.com>
+Date:   Sun Nov 29 22:48:39 2026 +0800
+
+    added the first messaging database model
+
+ README.md           | 10 [32m+++++[m[31m-----[m
+ messaging/models.py |  9 [32m+++++++++[m
+ 2 files changed, 14 insertions(+), 5 deletions(-)

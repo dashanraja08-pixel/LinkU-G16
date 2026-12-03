@@ -1,83 +1,111 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LinkU - Student Dashboard</title>
-    <link rel="icon" type="image/svg+xml" href="{% static 'accounts/favicon.svg' %}">
-    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
-</head>
-<body class="dark-mode">
 
-<div class="split-card">
-    <button type="button" class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light Mode</button>
+{% block title %}Student Dashboard | LinkU{% endblock %}
 
-    <div class="brand-side">
-        <div class="logo-combo">
-            <div class="logo-badge">
-                <svg width="30" height="30" viewBox="0 0 48 48" fill="none">
-                    <defs>
-                        <linearGradient id="uGrad" x1="8" y1="8" x2="40" y2="42" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#ffd166"/>
-                            <stop offset="50%" stop-color="#ff5e7e"/>
-                            <stop offset="100%" stop-color="#c084fc"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M12 14V26C12 32.6274 17.3726 38 24 38C30.6274 38 36 32.6274 36 26V14"
-                          stroke="url(#uGrad)" stroke-width="5.5" stroke-linecap="round"/>
-                    <path d="M24 6L25.8 11.2L31 13L25.8 14.8L24 20L22.2 14.8L17 13L22.2 11.2L24 6Z"
-                          fill="#ffd166"/>
-                </svg>
-            </div>
+{% block extra_css %}
+<style>
+  .dashboard-split {
+    display: grid;
+    grid-template-columns: 0.95fr 1.15fr;
+    max-width: 940px;
+    min-height: 500px;
+    margin: 12px auto;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1.5px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    background: var(--card-bg);
+  }
 
-            <div class="orbit-logo">
-                <div class="logo-text">Link<span>U</span></div>
-                <svg class="orbit-svg" width="160" height="56" viewBox="0 0 160 56" fill="none">
-                    <path class="orbit-path" d="M14 40C-4 30 18 10 80 8C142 6 164 23 144 38" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
-                    <path d="M146 8L148 13L153 15L148 17L146 22L144 17L139 15L144 13L146 8Z" fill="#ffffff"/>
-                </svg>
-            </div>
-        </div>
+  .orbit-path {
+    stroke: var(--orbit-color);
+  }
 
-        <div class="tagline">
-            <h1>You're linked in!</h1>
-            <p>Your student profile is active. You are ready to explore campus connections and start chatting.</p>
-        </div>
+  .profile-box {
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+    font-size: 0.95rem;
+  }
+
+  .profile-box p {
+    margin: 0;
+  }
+
+  .profile-box strong {
+    color: var(--label-color);
+  }
+
+  .dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 760px) {
+    .dashboard-split {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-split">
+  <div class="brand-side">
+    <div class="logo-combo">
+      <div class="logo-badge">
+        <svg width="30" height="30" viewBox="0 0 48 48" fill="none">
+          <defs>
+            <linearGradient id="uGrad" x1="8" y1="8" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffd166"/>
+              <stop offset="50%" stop-color="#ff5e7e"/>
+              <stop offset="100%" stop-color="#c084fc"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 14V26C12 32.6274 17.3726 38 24 38C30.6274 38 36 32.6274 36 26V14"
+                stroke="url(#uGrad)" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M24 6L25.8 11.2L31 13L25.8 14.8L24 20L22.2 14.8L17 13L22.2 11.2L24 6Z"
+                fill="#ffd166"/>
+        </svg>
+      </div>
+
+      <div class="orbit-logo">
+        <div class="logo-text">Link<span>U</span></div>
+        <svg class="orbit-svg" width="160" height="56" viewBox="0 0 160 56" fill="none">
+          <path class="orbit-path" d="M14 40C-4 30 18 10 80 8C142 6 164 23 144 38" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+          <path d="M146 8L148 13L153 15L148 17L146 22L144 17L139 15L144 13L146 8Z" fill="#ffffff"/>
+        </svg>
+      </div>
     </div>
 
-    <div class="form-side">
-        <h2>Hey, {{ user.first_name|default:user.username }}! 👋</h2>
-        <div class="subtitle">Your verified LinkU student profile</div>
-
-        <div class="profile-box">
-            <p><strong>Username:</strong> {{ user.username }}</p>
-            <p><strong>Email:</strong> {{ user.email }}</p>
-            <p><strong>Student ID:</strong> {{ user.student_id }}</p>
-            <p><strong>Faculty:</strong> {{ user.faculty }}</p>
-        </div>
-
-        <form method="POST" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="btn-submit btn-logout">Log Out</button>
-        </form>
+    <div class="tagline">
+      <h1>You're linked in!</h1>
+      <p>Your student profile is active. You are ready to explore campus connections and start chatting.</p>
     </div>
+  </div>
+
+  <div class="form-side">
+    <h2>Hey, {{ user.first_name|default:user.username }}! 👋</h2>
+    <div class="subtitle">Your verified LinkU student profile</div>
+
+    <div class="profile-box">
+      <p><strong>Username:</strong> {{ user.username }}</p>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Student ID:</strong> {{ user.student_id }}</p>
+      <p><strong>Faculty:</strong> {{ user.faculty }}</p>
+    </div>
+
+    <div class="dashboard-actions">
+      <a href="#" class="btn btn-primary">Explore Matches</a>
+      <a href="/messages/" class="btn btn-secondary">Open Messages</a>
+    </div>
+  </div>
 </div>
-
-<script>
-    const body = document.body;
-    const btn = document.getElementById('themeBtn');
-    if (localStorage.getItem('linku-theme') === 'light') {
-        body.classList.remove('dark-mode');
-        btn.textContent = '🌙 Dark Mode';
-    }
-    function toggleTheme() {
-        body.classList.toggle('dark-mode');
-        const isDark = body.classList.contains('dark-mode');
-        localStorage.setItem('linku-theme', isDark ? 'dark' : 'light');
-        btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
-    }
-</script>
-
-</body>
-</html>
+{% endblock %}

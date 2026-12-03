@@ -40,12 +40,18 @@ class StudentRegistrationForm(UserCreationForm):
         return student_id
 
 class StudentLoginForm(AuthenticationForm):
-    username = forms.CharField(label="Username or Email")
+    username = forms.CharField(
+        label="Username or Email",
+        widget=forms.TextInput(attrs={'placeholder': 'Enter username or email'})
+    )
 
     def clean(self):
-        username_or_email = self.cleaned_data.get('username')
+        username_or_email = self.cleaned_data.get('username', '').strip()
         if username_or_email and '@' in username_or_email:
-            user_obj = User.objects.filter(email=username_or_email.lower()).first()
+            user_obj = User.objects.filter(email__iexact=username_or_email).first()
             if user_obj:
                 self.cleaned_data['username'] = user_obj.username
+        else:
+            self.cleaned_data['username'] = username_or_email
         return super().clean()
+

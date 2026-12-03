@@ -23,11 +23,6 @@ class CustomLoginView(LoginView):
     template_name = 'accounts/login.html'
     authentication_form = StudentLoginForm
 
-    def get_success_url(self):
-        if self.request.user.is_staff:
-            return '/admin/'
-        return super().get_success_url()
-
 @login_required
 def dashboard_view(request):
     return render(request, 'accounts/dashboard.html')
