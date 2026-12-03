@@ -1,0 +1,76 @@
+{% extends "matching/base_matching.html" %}
+
+{% block title %}Discover{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <h2>Discover</h2>
+        <p class="muted">Find students who share your interests.</p>
+    </div>
+    <a href="{% url 'matching:edit_profile' %}" class="btn btn-outline">Edit my profile</a>
+</header>
+
+<!-- CATEGORY TABS: each tab is a normal link that reloads the page with ?category=... -->
+<nav class="category-tabs" aria-label="Categories">
+    {% for value, label, icon in categories %}
+        <a href="?category={{ value }}"
+           class="tab {% if value == current_category %}active{% endif %}"
+           {% if value == current_category %}aria-current="page"{% endif %}>
+            <span>{{ icon }}</span> {{ label }}
+        </a>
+    {% endfor %}
+</nav>
+
+<!-- PROFILE CARDS -->
+{% if profiles %}
+    <section class="profile-grid">
+        {% for profile in profiles %}
+            {% with student=profile.user %}
+            <article class="profile-card" data-user-id="{{ student.id }}">
+                <div class="card-banner"></div>
+
+                <div class="card-body">
+                    <div class="avatar avatar-lg">{{ student.username|first|upper }}</div>
+
+                    <h3 class="card-name">{{ student.get_full_name|default:student.username }}</h3>
+                    <p class="card-username">@{{ student.username }}</p>
+
+                    <div class="card-badges">
+                        {% if student.faculty %}<span class="badge badge-faculty">🎓 {{ student.faculty }}</span>{% endif %}
+                        <span class="badge badge-category">{{ profile.get_category_display }}</span>
+                    </div>
+
+                    {% if student.bio %}
+                        <p class="card-bio">{{ student.bio|truncatechars:120 }}</p>
+                    {% else %}
+                        <p class="card-bio muted">No bio yet.</p>
+                    {% endif %}
+
+                    <div class="interest-list">
+                        {% for interest in profile.interests.all %}
+                            <span class="interest-chip">{{ interest.name }}</span>
+                        {% empty %}
+                            <span class="muted small">No interests added yet.</span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Design only for Card 1: these become real forms in the Like/Pass card -->
+                <div class="card-actions">
+                    <button type="button" class="btn-action btn-pass" aria-label="Pass on {{ student.username }}">✕ Pass</button>
+                    <button type="button" class="btn-action btn-like" aria-label="Like {{ student.username }}">♥ Like</button>
+                </div>
+            </article>
+            {% endwith %}
+        {% endfor %}
+    </section>
+{% else %}
+    <div class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <h3>No one here yet</h3>
+        <p class="muted">There are no students in this category right now. Try another tab, or check back later.</p>
+        <a href="{% url 'matching:edit_profile' %}" class="btn btn-primary">Update my profile</a>
+    </div>
+{% endif %}
+{% endblock %}
