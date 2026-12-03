@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkU | {% block title %}Matching{% endblock %}</title>
+    <script>
+        // Apply the saved theme before the page is drawn (no white flash in dark mode).
+        // Same localStorage key and values as messaging: "linku-theme" = "light" | "dark".
+        document.documentElement.setAttribute("data-theme", localStorage.getItem("linku-theme") || "light");
+    </script>
+    <link rel="stylesheet" href="{% static 'matching/matching.css' %}">
+</head>
+<body>
+<div class="matching-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="logo">LinkU<span>.</span></h1>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light/dark theme">☀️</button>
+        </div>
+
+        <nav class="side-nav">
+            <a href="{% url 'matching:discover' %}" class="{% if active_page == 'discover' %}active{% endif %}">
+                <span class="nav-icon">🔍</span> Discover
+            </a>
+            <a href="{% url 'matching:edit_profile' %}" class="{% if active_page == 'profile' %}active{% endif %}">
+                <span class="nav-icon">👤</span> My Profile
+            </a>
+            <a href="{% url 'conversation_list' %}">
+                <span class="nav-icon">💬</span> Messages
+            </a>
+            <a href="{% url 'dashboard' %}">
+                <span class="nav-icon">🏠</span> Dashboard
+            </a>
+        </nav>
+
+        <div class="sidebar-user">
+            <div class="avatar avatar-sm">{{ request.user.username|first|upper }}</div>
+            <span>{{ request.user.username }}</span>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        {% if messages %}
+            <div class="flash-list">
+                {% for message in messages %}
+                    <div class="flash flash-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+</div>
+
+<script>
+    const themeToggle = document.getElementById("themeToggle");
+    const root = document.documentElement;
+
+    function updateThemeIcon() {
+        themeToggle.textContent = root.getAttribute("data-theme") === "dark" ? "🌙" : "☀️";
+    }
+
+    updateThemeIcon();
+
+    themeToggle.addEventListener("click", function () {
+        const newTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", newTheme);
+        localStorage.setItem("linku-theme", newTheme);
+        updateThemeIcon();
+    });
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

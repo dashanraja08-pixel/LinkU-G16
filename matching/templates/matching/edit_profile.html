@@ -1,0 +1,68 @@
+{% extends "matching/base_matching.html" %}
+
+{% block title %}My Matching Profile{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <h2>My Matching Profile</h2>
+        <p class="muted">
+            {% if created %}Welcome! Set up your profile so other students can find you.
+            {% else %}Choose what you're looking for and what you're into.{% endif %}
+        </p>
+    </div>
+    <a href="{% url 'matching:discover' %}" class="btn btn-outline">Back to Discover</a>
+</header>
+
+<form method="post" class="form-card" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        <div class="form-error">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <!-- CATEGORY: radio buttons styled as pills -->
+    <fieldset class="form-section">
+        <legend>What are you looking for?</legend>
+        <div class="option-group">
+            {% for radio in form.category %}
+                <label class="option-pill">
+                    {{ radio.tag }}
+                    <span>{{ radio.choice_label }}</span>
+                </label>
+            {% endfor %}
+        </div>
+        {% if form.category.errors %}<div class="form-error">{{ form.category.errors }}</div>{% endif %}
+    </fieldset>
+
+    <!-- INTERESTS: checkboxes styled as chips -->
+    <fieldset class="form-section">
+        <legend>Your interests <span class="muted small">(choose 1–8)</span></legend>
+        <div class="option-group">
+            {% for checkbox in form.interests %}
+                <label class="option-pill">
+                    {{ checkbox.tag }}
+                    <span>{{ checkbox.choice_label }}</span>
+                </label>
+            {% empty %}
+                <p class="muted">No interests exist yet. Ask an admin to add some in the admin panel.</p>
+            {% endfor %}
+        </div>
+        {% if form.interests.errors %}<div class="form-error">{{ form.interests.errors }}</div>{% endif %}
+    </fieldset>
+
+    <!-- VISIBILITY -->
+    <fieldset class="form-section">
+        <legend>Visibility</legend>
+        <label class="switch-row">
+            {{ form.is_visible }}
+            <span>Show me in Discover</span>
+        </label>
+        <p class="muted small">{{ form.is_visible.help_text }}</p>
+    </fieldset>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save profile</button>
+    </div>
+</form>
+{% endblock %}
