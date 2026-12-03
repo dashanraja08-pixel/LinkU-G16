@@ -1,25 +1,15 @@
-
-# Python
+# Python & Virtual Environment
 __pycache__/
 *.py[cod]
-
-# Virtual environment
 .venv/
 venv/
 
-# Environment variables and secrets
-.env
-
-# Local database
+# Django & Local Database
 db.sqlite3
+/staticfiles/
+/media/
 
-# Django generated files
-staticfiles/
-media/
-
-# IDE
-.idea/
-
-# Operating system
-.DS_Store
-Thumbs.db
+# Local Environment Variables & Secrets (NEVER commit .env)
+.env
+.env.*
+!.env.example
