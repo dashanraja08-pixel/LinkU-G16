@@ -6,88 +6,105 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}LinkU — MMU Campus Connections{% endblock %}</title>
   <link rel="icon" type="image/svg+xml" href="{% static 'accounts/favicon.svg' %}">
-  <link rel="stylesheet" href="{% static 'accounts/style.css' %}?v=6">
+  <link rel="stylesheet" href="{% static 'accounts/style.css' %}?v=25">
   {% block extra_css %}{% endblock %}
   <script>
     const savedTheme = localStorage.getItem('linku-theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
   </script>
 </head>
-<body class="has-sidebar">
+<body class="has-drawer">
 
-  <!-- Mobile top bar -->
-  <div class="mobile-topbar">
-    <a href="{% url 'dashboard' %}" class="brand-logo">
+  <!-- Hover Zone + Square U-Badge Trigger in Top-Left -->
+  <div class="drawer-hover-zone" id="drawerZone">
+    <button type="button" class="square-logo-btn" id="drawerToggle" aria-label="Open navigation menu" title="Hover or click for menu">
       <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
+        <defs>
+          <linearGradient id="navUGrad" x1="8" y1="8" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffd166"/>
+            <stop offset="50%" stop-color="#ff5e7e"/>
+            <stop offset="100%" stop-color="#c084fc"/>
+          </linearGradient>
+        </defs>
         <path d="M12 14V26C12 32.6274 17.3726 38 24 38C30.6274 38 36 32.6274 36 26V14"
-              stroke="#ff5e7e" stroke-width="5.5" stroke-linecap="round"/>
+              stroke="url(#navUGrad)" stroke-width="5.5" stroke-linecap="round"/>
         <path d="M24 6L25.8 11.2L31 13L25.8 14.8L24 20L22.2 14.8L17 13L22.2 11.2L24 6Z"
               fill="#ffd166"/>
       </svg>
-      <span>Link<span class="logo-u">U</span></span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </button>
+
+    <!-- Slide-Out Sidebar Drawer -->
+    <aside class="sidebar" id="sidebar">
+      <div class="drawer-header">
+        <a href="{% url 'dashboard' %}" class="brand-logo" title="Go to Dashboard">
+          <div class="drawer-u-badge">
+            <svg width="22" height="22" viewBox="0 0 48 48" fill="none">
+              <path d="M12 14V26C12 32.6274 17.3726 38 24 38C30.6274 38 36 32.6274 36 26V14"
+                    stroke="url(#navUGrad)" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M24 6L25.8 11.2L31 13L25.8 14.8L24 20L22.2 14.8L17 13L22.2 11.2L24 6Z"
+                    fill="#ffd166"/>
+            </svg>
+          </div>
+          <div class="drawer-brand-text">
+            <span class="drawer-logo-word">Link<span class="logo-u">U</span></span>
+            <svg class="drawer-orbit-svg" width="106" height="38" viewBox="0 0 160 56" fill="none">
+              <path class="drawer-orbit-path" d="M14 40C-4 30 18 10 80 8C142 6 164 23 144 38" stroke-width="3.5" stroke-linecap="round" opacity="0.9"/>
+              <path class="drawer-orbit-star" d="M146 8L148 13L153 15L148 17L146 22L144 17L139 15L144 13L146 8Z"/>
+            </svg>
+          </div>
+        </a>
+      </div>
+
+      <ul class="sidebar-links">
+        {% if user.is_authenticated %}
+          <li>
+            <a href="{% url 'matching:discover' %}" class="{% if request.resolver_match.url_name == 'discover' %}active{% endif %}">
+              ✨ Discover
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'matching:edit_profile' %}" class="{% if request.resolver_match.url_name == 'edit_profile' %}active{% endif %}">
+              👤 My Profile
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'conversation_list' %}" class="{% if request.resolver_match.app_name == 'messaging' %}active{% endif %}">
+              💬 Messages
+            </a>
+          </li>
+          {% if user.is_staff %}
+            <li><a href="/admin/">🛠️ Admin Panel</a></li>
+          {% endif %}
+        {% else %}
+          <li>
+            <a href="{% url 'login' %}" class="{% if request.resolver_match.url_name == 'login' %}active{% endif %}">
+              🔑 Log In
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'register' %}" class="{% if request.resolver_match.url_name == 'register' %}active{% endif %}">
+              ✨ Sign Up
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+
+      <div class="sidebar-bottom">
+        <button class="theme-toggle sidebar-theme-btn" id="themeToggle" title="Switch theme">
+          ☀️ Light Mode
+        </button>
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-secondary btn-sm" style="width:100%;">Log Out</button>
+          </form>
+        {% endif %}
+      </div>
+    </aside>
   </div>
 
-  <!-- Left Sidebar -->
-  <aside class="sidebar" id="sidebar">
-    <a href="{% url 'dashboard' %}" class="brand-logo sidebar-brand">
-      <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
-        <path d="M12 14V26C12 32.6274 17.3726 38 24 38C30.6274 38 36 32.6274 36 26V14"
-              stroke="#ff5e7e" stroke-width="5.5" stroke-linecap="round"/>
-        <path d="M24 6L25.8 11.2L31 13L25.8 14.8L24 20L22.2 14.8L17 13L22.2 11.2L24 6Z"
-              fill="#ffd166"/>
-      </svg>
-      <span>Link<span class="logo-u">U</span></span>
-    </a>
-
-    <ul class="sidebar-links">
-      {% if user.is_authenticated %}
-        <li>
-          <a href="{% url 'matching:discover' %}" class="{% if request.resolver_match.url_name == 'discover' %}active{% endif %}">
-            ✨ Discover
-          </a>
-        </li>
-        <li>
-          <a href="{% url 'matching:edit_profile' %}" class="{% if request.resolver_match.url_name == 'edit_profile' %}active{% endif %}">
-            👤 My Profile
-          </a>
-        </li>
-        <li>
-          <a href="{% url 'conversation_list' %}" class="{% if request.resolver_match.app_name == 'messaging' %}active{% endif %}">
-            💬 Messages
-          </a>
-        </li>
-        {% if user.is_staff %}
-          <li><a href="/admin/">🛠️ Admin Panel</a></li>
-        {% endif %}
-      {% else %}
-        <li>
-          <a href="{% url 'login' %}" class="{% if request.resolver_match.url_name == 'login' %}active{% endif %}">
-            🔑 Log In
-          </a>
-        </li>
-        <li>
-          <a href="{% url 'register' %}" class="{% if request.resolver_match.url_name == 'register' %}active{% endif %}">
-            ✨ Sign Up
-          </a>
-        </li>
-      {% endif %}
-    </ul>
-
-
-    <div class="sidebar-bottom">
-      <button class="theme-toggle sidebar-theme-btn" id="themeToggle" title="Switch theme">
-        ☀️ Light Mode
-      </button>
-      {% if user.is_authenticated %}
-        <form method="post" action="{% url 'logout' %}">
-          {% csrf_token %}
-          <button type="submit" class="btn btn-secondary btn-sm" style="width:100%;">Log Out</button>
-        </form>
-      {% endif %}
-    </div>
-  </aside>
+  <!-- Dimmed Backdrop -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
   <!-- Main Content & Footer Wrapper -->
   <div class="content-wrapper">
@@ -125,10 +142,44 @@
       syncThemeIcon();
     });
 
-    const menuBtn = document.getElementById('menuToggle');
+    const drawerZone = document.getElementById('drawerZone');
+    const drawerToggle = document.getElementById('drawerToggle');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
     const sidebar = document.getElementById('sidebar');
-    menuBtn.addEventListener('click', () => {
-      sidebar.classList.toggle('open');
+    let closeTimer;
+
+    function openDrawer() {
+      clearTimeout(closeTimer);
+      sidebar.classList.add('open');
+      drawerBackdrop.classList.add('open');
+    }
+
+    function scheduleClose() {
+      closeTimer = setTimeout(() => {
+        sidebar.classList.remove('open');
+        drawerBackdrop.classList.remove('open');
+      }, 180);
+    }
+
+    function closeDrawerImmediate() {
+      clearTimeout(closeTimer);
+      sidebar.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+    }
+
+    drawerZone.addEventListener('mouseenter', openDrawer);
+    drawerZone.addEventListener('mouseleave', scheduleClose);
+
+    drawerToggle.addEventListener('click', () => {
+      if (sidebar.classList.contains('open')) {
+        closeDrawerImmediate();
+      } else {
+        openDrawer();
+      }
+    });
+    drawerBackdrop.addEventListener('click', closeDrawerImmediate);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawerImmediate();
     });
   </script>
   {% block extra_js %}{% endblock %}
