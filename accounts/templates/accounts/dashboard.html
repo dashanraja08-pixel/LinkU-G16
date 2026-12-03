@@ -102,10 +102,11 @@
       <p><strong>Faculty:</strong> {{ user.faculty }}</p>
     </div>
 
-    <div class="dashboard-actions">
-      <a href="#" class="btn btn-primary">Explore Matches</a>
+      <div class="dashboard-actions">
+      <a href="{% url 'matching:discover' %}" class="btn btn-primary">Explore Matches</a>
       <a href="/messages/" class="btn btn-secondary">Open Messages</a>
     </div>
+
   </div>
 </div>
 {% endblock %}

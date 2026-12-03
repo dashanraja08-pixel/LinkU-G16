@@ -6,89 +6,114 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}LinkU — MMU Campus Connections{% endblock %}</title>
   <link rel="icon" type="image/svg+xml" href="{% static 'accounts/favicon.svg' %}">
-    <link rel="stylesheet" href="{% static 'accounts/style.css' %}?v=3">
+  <link rel="stylesheet" href="{% static 'accounts/style.css' %}?v=6">
   {% block extra_css %}{% endblock %}
   <script>
     const savedTheme = localStorage.getItem('linku-theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
   </script>
 </head>
-<body>
+<body class="has-sidebar">
 
-  <header class="site-header">
-    <nav class="navbar">
-      <a href="{% url 'dashboard' %}" class="brand-logo">
-        <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
-          <path d="M12 14V26C12 32.6274 17.3726 38 24 38C30.6274 38 36 32.6274 36 26V14"
-                stroke="#ff5e7e" stroke-width="5.5" stroke-linecap="round"/>
-          <path d="M24 6L25.8 11.2L31 13L25.8 14.8L24 20L22.2 14.8L17 13L22.2 11.2L24 6Z"
-                fill="#ffd166"/>
-        </svg>
-        <span>Link<span class="logo-u">U</span></span>
-      </a>
+  <!-- Mobile top bar -->
+  <div class="mobile-topbar">
+    <a href="{% url 'dashboard' %}" class="brand-logo">
+      <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
+        <path d="M12 14V26C12 32.6274 17.3726 38 24 38C30.6274 38 36 32.6274 36 26V14"
+              stroke="#ff5e7e" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M24 6L25.8 11.2L31 13L25.8 14.8L24 20L22.2 14.8L17 13L22.2 11.2L24 6Z"
+              fill="#ffd166"/>
+      </svg>
+      <span>Link<span class="logo-u">U</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  </div>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <!-- Left Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <a href="{% url 'dashboard' %}" class="brand-logo sidebar-brand">
+      <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
+        <path d="M12 14V26C12 32.6274 17.3726 38 24 38C30.6274 38 36 32.6274 36 26V14"
+              stroke="#ff5e7e" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M24 6L25.8 11.2L31 13L25.8 14.8L24 20L22.2 14.8L17 13L22.2 11.2L24 6Z"
+              fill="#ffd166"/>
+      </svg>
+      <span>Link<span class="logo-u">U</span></span>
+    </a>
 
-      <ul class="nav-links" id="navLinks">
-        {% if user.is_authenticated %}
-          <li>
-            <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
-              Dashboard
-            </a>
-          </li>
-          <li><a href="#">Discover</a></li>
-          <li><a href="/messages/">Messages</a></li>
-          {% if user.is_staff %}
-            <li><a href="/admin/">Admin Panel</a></li>
-          {% endif %}
-        {% else %}
-          <li>
-            <a href="{% url 'login' %}" class="{% if request.resolver_match.url_name == 'login' %}active{% endif %}">
-              Log In
-            </a>
-          </li>
-          <li>
-            <a href="{% url 'register' %}" class="{% if request.resolver_match.url_name == 'register' %}active{% endif %}">
-              Sign Up
-            </a>
-          </li>
+    <ul class="sidebar-links">
+      {% if user.is_authenticated %}
+        <li>
+          <a href="{% url 'matching:discover' %}" class="{% if request.resolver_match.url_name == 'discover' %}active{% endif %}">
+            ✨ Discover
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'matching:edit_profile' %}" class="{% if request.resolver_match.url_name == 'edit_profile' %}active{% endif %}">
+            👤 My Profile
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'conversation_list' %}" class="{% if request.resolver_match.app_name == 'messaging' %}active{% endif %}">
+            💬 Messages
+          </a>
+        </li>
+        {% if user.is_staff %}
+          <li><a href="/admin/">🛠️ Admin Panel</a></li>
         {% endif %}
-      </ul>
+      {% else %}
+        <li>
+          <a href="{% url 'login' %}" class="{% if request.resolver_match.url_name == 'login' %}active{% endif %}">
+            🔑 Log In
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'register' %}" class="{% if request.resolver_match.url_name == 'register' %}active{% endif %}">
+            ✨ Sign Up
+          </a>
+        </li>
+      {% endif %}
+    </ul>
 
-      <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" title="Switch theme" aria-label="Switch theme">☀️</button>
-        {% if user.is_authenticated %}
-          <form method="post" action="{% url 'logout' %}" style="display:inline;">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-secondary btn-sm">Log Out</button>
-          </form>
-        {% endif %}
-      </div>
-    </nav>
-  </header>
 
-  <main class="main-container">
-    {% block content %}{% endblock %}
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <strong>LinkU</strong> &copy; 2026 &middot; Multimedia University (MMU)
-      </div>
-      <div class="footer-links">
-        <a href="#">Safety</a>
-        <a href="#">Privacy</a>
-        <a href="#">Campus Support</a>
-      </div>
+    <div class="sidebar-bottom">
+      <button class="theme-toggle sidebar-theme-btn" id="themeToggle" title="Switch theme">
+        ☀️ Light Mode
+      </button>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-secondary btn-sm" style="width:100%;">Log Out</button>
+        </form>
+      {% endif %}
     </div>
-  </footer>
+  </aside>
+
+  <!-- Main Content & Footer Wrapper -->
+  <div class="content-wrapper">
+    <main class="main-container">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>LinkU</strong> &copy; 2026 &middot; Multimedia University (MMU)
+        </div>
+        <div class="footer-links">
+          <a href="#">Safety</a>
+          <a href="#">Privacy</a>
+          <a href="#">Campus Support</a>
+        </div>
+      </div>
+    </footer>
+  </div>
 
   <script>
     const themeBtn = document.getElementById('themeToggle');
     function syncThemeIcon() {
       const current = document.documentElement.getAttribute('data-theme');
-      themeBtn.textContent = current === 'light' ? '🌙' : '☀️';
+      themeBtn.textContent = current === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode';
     }
     syncThemeIcon();
 
@@ -101,9 +126,9 @@
     });
 
     const menuBtn = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
+    const sidebar = document.getElementById('sidebar');
     menuBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
+      sidebar.classList.toggle('open');
     });
   </script>
   {% block extra_js %}{% endblock %}
