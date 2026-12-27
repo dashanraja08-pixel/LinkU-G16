@@ -47,10 +47,20 @@ def conversation_detail(request, conversation_id):
         participants=request.user
     )
 
+      # Mark incoming messages as read
+    conversation.messages.filter(
+        is_read=False
+    ).exclude(
+        sender=request.user
+    ).update(
+        is_read=True
+    )
+
     # Get all messages in the selected conversation
     messages = conversation.messages.select_related(
         "sender"
     ).order_by("timestamp")
+    
 
     # Get all conversations belonging to the logged-in user
     conversations = (
