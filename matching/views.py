@@ -4,6 +4,7 @@ from django.shortcuts import redirect, render
 
 from .forms import MatchingProfileForm
 from .models import MatchingProfile
+from .services import get_discoverable_profiles
 
 
 CATEGORY_ICONS = {
@@ -21,13 +22,7 @@ def discover(request):
     if category not in valid_categories:
         category = "dating"
 
-    profiles = (
-        MatchingProfile.objects
-        .filter(category=category, is_visible=True)
-        .exclude(user=request.user)
-        .select_related("user")
-        .prefetch_related("interests")
-    )
+    profiles = get_discoverable_profiles(request.user, category)
 
     categories = [
         (value, label, CATEGORY_ICONS[value])
