@@ -211,6 +211,63 @@
 }
 
 /* =========================================================
+   INTEREST FILTER BAR
+   (the chips reuse .option-pill from the edit-profile form below)
+========================================================= */
+
+.matching-page .filter-bar {
+    background: var(--m-surface);
+    border: 1.5px solid var(--card-border, var(--m-border));
+    border-radius: var(--m-radius);
+    box-shadow: var(--m-shadow-sm);
+    padding: 18px 20px;
+    margin-bottom: 26px;
+}
+
+.matching-page .filter-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-bottom: 12px;
+}
+
+.matching-page .filter-title {
+    font-weight: 700;
+}
+
+.matching-page .option-pill-sm span {
+    padding: 6px 13px;
+    font-size: 0.85rem;
+}
+
+.matching-page .filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.matching-page .btn-sm {
+    padding: 7px 16px;
+    font-size: 0.85rem;
+}
+
+.matching-page .clear-link {
+    color: var(--m-pink);
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+.matching-page .clear-link:hover {
+    text-decoration: underline;
+}
+
+.matching-page .empty-state .btn + .btn {
+    margin-left: 8px;
+}
+
+/* =========================================================
    PROFILE CARDS
 ========================================================= */
 

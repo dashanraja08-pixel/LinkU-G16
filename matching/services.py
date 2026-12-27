@@ -20,7 +20,7 @@ def get_blocked_user_ids(user):
     return set(i_blocked) | set(blocked_me)
 
 
-def get_discoverable_profiles(user, category):
+def get_discoverable_profiles(user, category, interest_ids=None):
     """Return the profiles `user` may see in Discover for one category.
 
     Rules:
@@ -29,9 +29,15 @@ def get_discoverable_profiles(user, category):
       3. never the user's own profile
       4. nobody blocked in either direction
       5. only profiles with at least one interest (skips empty, just-created profiles)
+      6. optional interest filter: if interest_ids is given, keep profiles that
+         share ANY of those interests
     """
+    profiles = MatchingProfile.objects.all()
+    if interest_ids:
+        profiles = profiles.filter(interests__in=interest_ids)  # rule 6
+
     return (
-        MatchingProfile.objects
+        profiles
         .filter(category=category, is_visible=True)      # rules 1 + 2
         .exclude(user=user)                              # rule 3
         .exclude(user_id__in=get_blocked_user_ids(user)) # rule 4

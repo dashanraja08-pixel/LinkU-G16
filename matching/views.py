@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 
 from .forms import MatchingProfileForm
-from .models import MatchingProfile
+from .models import Interest, MatchingProfile
 from .services import get_discoverable_profiles
 
 
@@ -22,7 +22,15 @@ def discover(request):
     if category not in valid_categories:
         category = "dating"
 
-    profiles = get_discoverable_profiles(request.user, category)
+    # Interest filter: the URL can contain ?interest=3&interest=7 (one per ticked chip).
+    # getlist() returns every value. We ignore anything that is not a number
+    # (e.g. ?interest=abc) and any id that is not a real Interest.
+    all_interests = Interest.objects.all()
+    raw_ids = request.GET.getlist("interest")
+    requested_ids = {int(value) for value in raw_ids if value.isdigit()}
+    selected_interest_ids = [i.id for i in all_interests if i.id in requested_ids]
+
+    profiles = get_discoverable_profiles(request.user, category, selected_interest_ids)
 
     categories = [
         (value, label, CATEGORY_ICONS[value])
@@ -33,6 +41,8 @@ def discover(request):
         "profiles": profiles,
         "categories": categories,
         "current_category": category,
+        "all_interests": all_interests,
+        "selected_interest_ids": selected_interest_ids,
         "active_page": "discover",
     })
 
