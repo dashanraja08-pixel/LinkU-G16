@@ -1,8 +1,8 @@
 {% extends "matching/base_matching.html" %}
 
-{% block title %}Discover{% endblock %}
+{% block page_title %}Discover{% endblock %}
 
-{% block content %}
+{% block page %}
 <header class="page-header">
     <div>
         <h2>Discover</h2>
@@ -11,16 +11,43 @@
     <a href="{% url 'matching:edit_profile' %}" class="btn btn-outline">Edit my profile</a>
 </header>
 
-<!-- CATEGORY TABS: each tab is a normal link that reloads the page with ?category=... -->
+<!-- CATEGORY TABS: each tab is a normal link that reloads the page with ?category=...
+     {% querystring %} keeps the other URL parameters (the ticked interests) and only changes category. -->
 <nav class="category-tabs" aria-label="Categories">
     {% for value, label, icon in categories %}
-        <a href="?category={{ value }}"
+        <a href="{% querystring category=value %}"
            class="tab {% if value == current_category %}active{% endif %}"
            {% if value == current_category %}aria-current="page"{% endif %}>
             <span>{{ icon }}</span> {{ label }}
         </a>
     {% endfor %}
 </nav>
+
+<!-- INTEREST FILTER: a normal GET form, so the choices end up in the URL (?category=..&interest=3&interest=7) -->
+{% if all_interests %}
+<form method="get" class="filter-bar">
+    <input type="hidden" name="category" value="{{ current_category }}">
+    <div class="filter-head">
+        <span class="filter-title">Filter by interest</span>
+        <span class="muted small">Shows people who share any of the ones you pick.</span>
+    </div>
+    <div class="option-group">
+        {% for interest in all_interests %}
+            <label class="option-pill option-pill-sm">
+                <input type="checkbox" name="interest" value="{{ interest.id }}"
+                       {% if interest.id in selected_interest_ids %}checked{% endif %}>
+                <span>{{ interest.name }}</span>
+            </label>
+        {% endfor %}
+    </div>
+    <div class="filter-actions">
+        <button type="submit" class="btn btn-primary btn-sm">Apply filter</button>
+        {% if selected_interest_ids %}
+            <a href="?category={{ current_category }}" class="clear-link">Clear filters</a>
+        {% endif %}
+    </div>
+</form>
+{% endif %}
 
 <!-- PROFILE CARDS -->
 {% if profiles %}
@@ -68,8 +95,14 @@
 {% else %}
     <div class="empty-state">
         <div class="empty-icon">🔍</div>
-        <h3>No one here yet</h3>
-        <p class="muted">There are no students in this category right now. Try another tab, or check back later.</p>
+        {% if selected_interest_ids %}
+            <h3>No matches for these interests</h3>
+            <p class="muted">Nobody in this category shares the interests you picked. Try fewer or different ones.</p>
+            <a href="?category={{ current_category }}" class="btn btn-outline">Clear filters</a>
+        {% else %}
+            <h3>No one here yet</h3>
+            <p class="muted">There are no students in this category right now. Try another tab, or check back later.</p>
+        {% endif %}
         <a href="{% url 'matching:edit_profile' %}" class="btn btn-primary">Update my profile</a>
     </div>
 {% endif %}
